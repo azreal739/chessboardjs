@@ -1,23 +1,19 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<!--  Including the chessboardjs files:-->
-    <script src="./js/chessboard-0.3.0.js"></script>
-    <link rel="stylesheet" href="css/chessboard-0.3.0.min.css">
-
-<!--  Including jQuery, another tool chessboardjs uses:-->
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-  
-  </head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chessboard practice</title>
+  <link rel="stylesheet" href="css/chessboard-0.3.0.min.css">
+</head>
 <body>
-  <div id="board1" style="width: 400px"></div>
-  </body>
+  <div id="board1" style="width: 100%; max-width: 400px"></div>
+  <button type="button" id="flip">Flip board</button>
+  <button type="button" id="reset">Reset position</button>
 
-  
-  
-<!--
-  Now including our own custom JS
-  Note that we could write JS directly in between the script tags if you'd 
-  rather, but i didn't want to so i put it in a new file. 
--->
+  <!-- Load jQuery and the board library before the demo. -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+  <script src="./js/chessboard-0.3.0.js"></script>
   <script src="./script.js"></script>
+</body>
 </html>

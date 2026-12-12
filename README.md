@@ -12,42 +12,48 @@ To get started, we need to download the chessboardjs files from [here](http://ch
 
 Inside the folder, we need to add two new files - `index.html`, which will store our html, and `script.js`, where we'll be putting our own custom javascript.
 
-To get started in `index.html`, use the below code. (Obviously, you can ignore the commented out portions.)
-```
-<html>
+To get started in `index.html`, use the below code.
+```html
+<!doctype html>
+<html lang="en">
 <head>
-<!--  Including the chessboardjs files:-->
-    <script src="./js/chessboard-0.3.0.js"></script>
-    <link rel="stylesheet" href="css/chessboard-0.3.0.min.css">
-
-<!--  Including jQuery, another tool chessboardjs uses:-->
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-  
-  </head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chessboard practice</title>
+  <link rel="stylesheet" href="css/chessboard-0.3.0.min.css">
+</head>
 <body>
-  <div id="board1" style="width: 400px"></div>
-  </body>
+  <div id="board1" style="width: 100%; max-width: 400px"></div>
+  <button type="button" id="flip">Flip board</button>
+  <button type="button" id="reset">Reset position</button>
 
-  
-  
-<!--
-  Now including our own custom JS
-  Note that we could write JS directly in between the script tags if you'd 
-  rather, but i didn't want to so i put it in a new file. 
--->
+  <!-- Load jQuery and the board library before the demo. -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+  <script src="./js/chessboard-0.3.0.js"></script>
   <script src="./script.js"></script>
+</body>
 </html>
-
 ```
 
-And here's a good starting template for script.js: 
+In `script.js`, keep one board instance so resizing or flipping the board preserves your moves. Reset restores the starting position without changing which side you see.
 
-```
+```js
 var config = {
   position: 'start',
   draggable: true
-}
-
+};
 
 var board1 = ChessBoard('board1', config);
+
+window.addEventListener('resize', function () {
+  board1.resize();
+});
+
+document.getElementById('flip').addEventListener('click', function () {
+  board1.flip();
+});
+
+document.getElementById('reset').addEventListener('click', function () {
+  board1.start(false);
+});
 ```
