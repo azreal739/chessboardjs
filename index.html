@@ -3,13 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chessboard practice</title>
+  <title>Open Board · Chess practice</title>
   <link rel="stylesheet" href="css/chessboard-0.3.0.min.css">
+  <link rel="stylesheet" href="practice.css">
 </head>
 <body>
-  <div id="board1" style="width: 100%; max-width: 400px"></div>
-  <button type="button" id="flip">Flip board</button>
-  <button type="button" id="reset">Reset position</button>
+  <main>
+    <section class="table" aria-label="Practice board">
+      <div class="frame"><div id="board1"></div></div>
+    </section>
+    <section class="tools" aria-labelledby="title">
+      <p class="tag">Chessboard.js &nbsp; / &nbsp; Practice</p>
+      <h1 id="title">Open Board</h1>
+      <p class="hint">Drag a piece or enter a move. Try any position, without turn or legality checks.</p>
+      <form id="move">
+        <label for="squares">Move a piece</label>
+        <div class="row">
+          <input id="squares" placeholder="e2-e4" autocomplete="off" spellcheck="false" maxlength="9" aria-describedby="status">
+          <button type="submit">Move</button>
+        </div>
+      </form>
+      <p id="status" role="status">White at the bottom.</p>
+      <div class="actions">
+        <button type="button" id="undo" disabled>Undo</button>
+        <button type="button" id="flip">Flip board</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </section>
+  </main>
 
   <!-- Load jQuery and the board library before the demo. -->
   <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
